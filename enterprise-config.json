@@ -1,0 +1,20 @@
+{
+  "security": {
+    "cors": true,
+    "rateLimiting": {
+      "windowMs": 15 * 60 * 1000,
+      "max": 100
+    },
+    "helmet": true
+  },
+  "logging": {
+    "level": "info",
+    "format": "combined"
+  },
+  "performance": {
+    "cache": {
+      "enabled": true,
+      "strategy": "in-memory"
+    }
+  }
+}

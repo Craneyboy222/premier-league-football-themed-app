@@ -1,0 +1,41 @@
+/* Global styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-100 text-gray-900 antialiased;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+a {
+  @apply text-blue-600 hover:underline;
+  transition: color 0.2s ease-in-out;
+}
+
+button {
+  @apply bg-blue-500 text-white py-2 px-4 rounded-md;
+  transition: background-color 0.2s ease-in-out;
+}
+
+button:hover {
+  @apply bg-blue-600;
+}
+
+/* Accessibility */
+:focus {
+  outline: 2px solid #4C51BF;
+  outline-offset: 2px;
+}
+
+/* Loading states */
+.loading {
+  @apply animate-pulse;
+}
+
+.error {
+  @apply text-red-600;
+}

@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int     @id @default(autoincrement())
+  username     String  @unique
+  passwordHash String
+  email        String  @unique
+  favoriteTeam Int?
+  createdAt    DateTime @default(now())
+
+  @@index([username])
+}
+
+model Team {
+  id     Int    @id @default(autoincrement())
+  name   String
+  logoUrl String?
+  stadium String?
+  manager String?
+
+  @@index([name])
+}
+
+model Player {
+  id         Int    @id @default(autoincrement())
+  name       String
+  teamId     Int?
+  position   String?
+  nationality String?
+  age        Int?
+  
+  team       Team?  @relation(fields: [teamId], references: [id])
+
+  @@index([name])
+}
+
+model Match {
+  id        Int     @id @default(autoincrement())
+  homeTeam  Int?
+  awayTeam  Int?
+  date      DateTime
+  homeScore Int?
+  awayScore Int?
+
+  homeTeamRel Team? @relation("homeTeam", fields: [homeTeam], references: [id])
+  awayTeamRel Team? @relation("awayTeam", fields: [awayTeam], references: [id])
+}
+
+model News {
+  id          Int     @id @default(autoincrement())
+  title       String
+  content     String?
+  author      String?
+  publishedAt DateTime @default(now())
+}
+
+model Comment {
+  id      Int    @id @default(autoincrement())
+  userId  Int
+  newsId  Int
+  content String?
+  createdAt DateTime @default(now())
+
+  user   User @relation(fields: [userId], references: [id])
+  news   News @relation(fields: [newsId], references: [id])
+}

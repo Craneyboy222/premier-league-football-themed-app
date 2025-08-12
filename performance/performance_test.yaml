@@ -1,0 +1,11 @@
+config:
+  - test_name: 'Home Page Load Test'
+    target_url: 'https://example.com'
+    method: 'GET'
+    max_concurrent_users: 1000
+    duration_seconds: 60
+  - test_name: 'API Response Test'
+    target_url: 'https://api.example.com/v1/matches'
+    method: 'GET'
+    max_concurrent_users: 500
+    duration_seconds: 60

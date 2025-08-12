@@ -1,0 +1,27 @@
+tool: Apache JMeter
+scenarios:
+  - name: 'Login Load Test'
+    threads: 100
+    ramp-up: 60s
+    duration: 10m
+    steps:
+      - httpRequest:
+          method: POST
+          url: 'https://api.myapp.com/api/v1/users/login'
+          body: '{ "username": "testuser", "password": "testpass" }'
+  - name: 'Get Live Scores'
+    threads: 500
+    ramp-up: 120s
+    duration: 10m
+    steps:
+      - httpRequest:
+          method: GET
+          url: 'https://api.myapp.com/api/v1/matches/live'
+  - name: 'News Feed Load Test'
+    threads: 200
+    ramp-up: 60s
+    duration: 10m
+    steps:
+      - httpRequest:
+          method: GET
+          url: 'https://api.myapp.com/api/v1/news'

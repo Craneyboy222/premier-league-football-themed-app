@@ -1,0 +1,27 @@
+/* Theme styles */
+:root {
+  --primary-color: #2563EB;
+  --secondary-color: #10B981;
+  --background-color: #F9FAFB;
+  --text-color: #1F2937;
+}
+
+[data-theme='dark'] {
+  --primary-color: #3B82F6;
+  --secondary-color: #34D399;
+  --background-color: #1F2937;
+  --text-color: #F9FAFB;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+}

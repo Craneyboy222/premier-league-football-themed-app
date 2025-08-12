@@ -1,0 +1,11 @@
+{
+  "aiAgent": {
+    "enabled": true,
+    "strategy": "predictive_analytics",
+    "useCases": [
+      "user_engagement_analysis",
+      "content_recommendation",
+      "real_time_score_prediction"
+    ]
+  }
+}

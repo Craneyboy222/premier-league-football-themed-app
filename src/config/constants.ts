@@ -1,0 +1,11 @@
+export const APP_NAME = 'Premier League App';
+export const API_VERSION = 'v1';
+export const DEFAULT_LANGUAGE = 'en';
+export const SUPPORTED_LANGUAGES = ['en', 'es', 'fr'];
+export const PREMIUM_CONTENT_PRICE = 9.99;
+export const MAX_COMMENT_LENGTH = 500;
+export const MAX_USERNAME_LENGTH = 50;
+export const MAX_PASSWORD_LENGTH = 100;
+export const JWT_SECRET = process.env.JWT_SECRET || 'default_jwt_secret';
+export const JWT_EXPIRATION = '1h';
+export const PASSWORD_SALT_ROUNDS = 10;

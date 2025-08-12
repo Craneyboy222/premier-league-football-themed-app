@@ -1,0 +1,21 @@
+provider: AWS
+loadBalancerType: application
+listeners:
+  - protocol: HTTP
+    port: 80
+    defaultActions:
+      - type: forward
+        targetGroupArn: 'arn:aws:elasticloadbalancing:region:account-id:targetgroup/my-targets/50dc6c495c0c9188'
+autoScaling:
+  minSize: 2
+  maxSize: 10
+  desiredCapacity: 4
+  targetGroupARNs:
+    - 'arn:aws:elasticloadbalancing:region:account-id:targetgroup/my-targets/50dc6c495c0c9188'
+  scalingPolicies:
+    - policyName: 'cpu-target-tracking-scaling'
+      policyType: 'TargetTrackingScaling'
+      targetTrackingScalingPolicyConfiguration:
+        targetValue: 50.0
+        predefinedMetricSpecification:
+          predefinedMetricType: 'ASGAverageCPUUtilization'

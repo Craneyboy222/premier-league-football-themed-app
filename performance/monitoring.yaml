@@ -1,0 +1,28 @@
+provider: AWS CloudWatch
+metrics:
+  - name: 'CPUUtilization'
+    namespace: 'AWS/EC2'
+    statistic: 'Average'
+    period: 300
+    evaluationPeriods: 2
+    threshold: 80
+    comparisonOperator: 'GreaterThanThreshold'
+  - name: 'RequestCount'
+    namespace: 'AWS/ELB'
+    statistic: 'Sum'
+    period: 60
+    evaluationPeriods: 1
+    threshold: 1000
+    comparisonOperator: 'GreaterThanThreshold'
+alarms:
+  - alarmName: 'HighCPUUtilization'
+    metricName: 'CPUUtilization'
+    namespace: 'AWS/EC2'
+    comparisonOperator: 'GreaterThanThreshold'
+    threshold: 80
+    period: 300
+    evaluationPeriods: 2
+    statistic: 'Average'
+    actionsEnabled: true
+    alarmActions:
+      - 'arn:aws:sns:region:account-id:my-sns-topic'
